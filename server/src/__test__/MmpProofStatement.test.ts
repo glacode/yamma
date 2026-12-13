@@ -1,3 +1,4 @@
+import { expect, jest, test } from '@jest/globals';
 import { TextEdit } from 'vscode-languageserver';
 import { BlockStatement } from '../mm/BlockStatement';
 import { ProofMode } from '../mm/ConfigurationManager';
@@ -138,33 +139,22 @@ class TestUCompressedProofStatement extends MmpCompressedProofStatementFromPacke
 		dummyUProof.proofStatement = new MmpPackedProofStatement(dummyUProof, 80);
 		super(dummyUProof, 0, 80);
 	}
-
-	public upperCaseLettersFromNumber(givenNumber: number) {
-		return super.upperCaseLettersFromNumber(givenNumber);
-	}
-
-	public base5base20representation(givenNumber: number): number[] {
-		return super.base5base20representation(givenNumber);
-	}
 }
 
 test("upperCaseLettersFromNumber", () => {
-
-	const uCompressedProofStatement: TestUCompressedProofStatement = new TestUCompressedProofStatement();
-
-	expect(uCompressedProofStatement.base5base20representation(22)).toEqual([1, 2]);
-	expect(uCompressedProofStatement.upperCaseLettersFromNumber(1)).toEqual(['A']);
-	expect(uCompressedProofStatement.upperCaseLettersFromNumber(2)).toEqual(['B']);
-	expect(uCompressedProofStatement.upperCaseLettersFromNumber(20)).toEqual(['T']);
-	expect(uCompressedProofStatement.upperCaseLettersFromNumber(21)).toEqual(['U', 'A']);
-	expect(uCompressedProofStatement.upperCaseLettersFromNumber(22)).toEqual(['U', 'B']);
-	expect(uCompressedProofStatement.upperCaseLettersFromNumber(40)).toEqual(['U', 'T']);
-	expect(uCompressedProofStatement.upperCaseLettersFromNumber(41)).toEqual(['V', 'A']);
-	expect(uCompressedProofStatement.upperCaseLettersFromNumber(42)).toEqual(['V', 'B']);
-	expect(uCompressedProofStatement.upperCaseLettersFromNumber(120)).toEqual(['Y', 'T']);
-	expect(uCompressedProofStatement.upperCaseLettersFromNumber(121)).toEqual(['U', 'U', 'A']);
-	expect(uCompressedProofStatement.upperCaseLettersFromNumber(620)).toEqual(['Y', 'Y', 'T']);
-	expect(uCompressedProofStatement.upperCaseLettersFromNumber(621)).toEqual(['U', 'U', 'U', 'A']);
+	expect(TestUCompressedProofStatement.base5base20representation(22)).toEqual([1, 2]);
+	expect(TestUCompressedProofStatement.upperCaseLettersFromNumber(1)).toEqual(['A']);
+	expect(TestUCompressedProofStatement.upperCaseLettersFromNumber(2)).toEqual(['B']);
+	expect(TestUCompressedProofStatement.upperCaseLettersFromNumber(20)).toEqual(['T']);
+	expect(TestUCompressedProofStatement.upperCaseLettersFromNumber(21)).toEqual(['U', 'A']);
+	expect(TestUCompressedProofStatement.upperCaseLettersFromNumber(22)).toEqual(['U', 'B']);
+	expect(TestUCompressedProofStatement.upperCaseLettersFromNumber(40)).toEqual(['U', 'T']);
+	expect(TestUCompressedProofStatement.upperCaseLettersFromNumber(41)).toEqual(['V', 'A']);
+	expect(TestUCompressedProofStatement.upperCaseLettersFromNumber(42)).toEqual(['V', 'B']);
+	expect(TestUCompressedProofStatement.upperCaseLettersFromNumber(120)).toEqual(['Y', 'T']);
+	expect(TestUCompressedProofStatement.upperCaseLettersFromNumber(121)).toEqual(['U', 'U', 'A']);
+	expect(TestUCompressedProofStatement.upperCaseLettersFromNumber(620)).toEqual(['Y', 'Y', 'T']);
+	expect(TestUCompressedProofStatement.upperCaseLettersFromNumber(621)).toEqual(['U', 'U', 'U', 'A']);
 	jest.restoreAllMocks();
 });
 
