@@ -117,7 +117,7 @@ export class MmpCompressedProofStatementFromPackedProof implements IMmpStatement
 
 	//#region upperCaseLettersFromNumber
 
-	protected base5base20representation(givenNumber: number): number[] {
+	static base5base20representation(givenNumber: number): number[] {
 		const result: number[] = [];
 		const leastSignificantDigit: number = (givenNumber % 20 == 0 ? 20 : givenNumber % 20);
 		result.push(leastSignificantDigit);
@@ -132,7 +132,7 @@ export class MmpCompressedProofStatementFromPackedProof implements IMmpStatement
 		return result.reverse();
 	}
 
-	protected upperCaseLettersFromNumber(givenNumber: number): string[] {
+	static upperCaseLettersFromNumber(givenNumber: number): string[] {
 		const upperCaseLetters: string[] = [];
 
 		const base5base20representation: number[] = this.base5base20representation(givenNumber);
@@ -169,7 +169,7 @@ export class MmpCompressedProofStatementFromPackedProof implements IMmpStatement
 	}
 	getUpperCaseLettersForThisStep(rpnStep: RpnStep): string[] {
 		const currentNumber: number = this.getCurrentNumber(rpnStep);
-		const currentUpperCaseLetters: string[] = this.upperCaseLettersFromNumber(currentNumber!);
+		const currentUpperCaseLetters: string[] = MmpCompressedProofStatementFromPackedProof.upperCaseLettersFromNumber(currentNumber!);
 		if (rpnStep.isMarkedStep)
 			currentUpperCaseLetters.push('Z');
 		return currentUpperCaseLetters;
